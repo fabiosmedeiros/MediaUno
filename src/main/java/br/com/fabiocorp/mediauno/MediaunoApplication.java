@@ -1,6 +1,8 @@
 package br.com.fabiocorp.mediauno;
 
+import br.com.fabiocorp.mediauno.model.SerieDto;
 import br.com.fabiocorp.mediauno.service.CallApi;
+import br.com.fabiocorp.mediauno.service.ConvertData;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,7 +21,10 @@ public class MediaunoApplication implements CommandLineRunner {
 		CallApi callApi = new CallApi();
 		var jsonStr =
 				callApi.getData("http://www.omdbapi.com/?t=peaky+blinders&apikey=7c6ca734");
+		ConvertData converter = new ConvertData();
+		var serieObj = converter.convertData(jsonStr, SerieDto.class);
 
-		System.out.println(jsonStr);
+		System.out.println(serieObj);
 	}
+
 }
