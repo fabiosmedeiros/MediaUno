@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 // Com a anotacao JsonIgnoreProperties, tudo o que não for "Title", "totalSeasons" e "imdbRating" será ignorado.
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record SerieDto (@JsonAlias("Title") String titulo,
-                     @JsonAlias("totalSeasons") int totalTemporadas,
+                     @JsonAlias("totalSeasons") Integer totalTemporadas,
                      @JsonAlias("imdbRating") String avaliacao) {
 }
 
